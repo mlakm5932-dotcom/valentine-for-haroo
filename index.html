@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3a0612">
+  <meta name="description" content="A little Valentine surprise for haroo.">
+  <title>For my haroo 🎀</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --burgundy-dark: #3a0612;
+      --burgundy-main: #6b0f24;
+      --cream: #fff5f7;
+      --gold: #f3d2c1;
+      --card-bg: rgba(45, 5, 15, .88);
+      font-family: Poppins, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      color: var(--cream);
+      background: radial-gradient(circle at top, var(--burgundy-main), var(--burgundy-dark) 80%);
+    }
+    button { font: inherit; }
+    .container {
+      width: min(100%, 480px);
+      padding: 30px 24px;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 192, 203, .25);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+      backdrop-filter: blur(12px);
+      animation: fade-in .7s ease both;
+    }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .from-tag { display: inline-block; margin-bottom: 14px; padding: 6px 16px; border-radius: 50px; background: rgba(255,255,255,.1); color: var(--gold); font-size: .85rem; }
+    .sticker-box {
+      width: 140px;
+      height: 140px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.15);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #7d1831, #22030a);
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+      font-size: 4.5rem;
+    }
+    .recipient { margin-bottom: 12px; color: #ffb3c6; font-size: 1.25rem; font-weight: 650; }
+    .love-note { margin-bottom: 20px; padding: 14px 16px; border-left: 3px solid #ff4d6d; border-radius: 14px; background: rgba(255,255,255,.06); color: #ffe5ec; font-size: .92rem; line-height: 1.6; text-align: left; }
+    .love-note p { margin: 0; }
+    .love-note p + p { margin-top: 8px; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    .main-question { margin: 0 0 18px; color: white; font-size: clamp(2rem, 8vw, 2.4rem); line-height: 1.15; text-shadow: 0 4px 15px rgba(0,0,0,.4); }
+    .couple-photo {
+      height: 220px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(255,192,203,.3);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #311034 0%, #732a4a 55%, #c87968 100%);
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+    .couple-photo svg { width: 100%; height: 100%; display: block; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 6px; }
+    button { border: 0; border-radius: 50px; cursor: pointer; font-weight: 650; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    button:hover { transform: translateY(-2px); }
+    button:focus-visible, .option-card:focus-visible { outline: 3px solid #ffd6e0; outline-offset: 3px; }
+    #yesBtn, .action-btn { color: white; background: linear-gradient(135deg, #ff4d6d, #c9184a); box-shadow: 0 8px 20px rgba(255,77,109,.35); }
+    #yesBtn { padding: 14px 36px; font-size: 1.15rem; }
+    #noBtn { max-width: 100%; padding: 14px 24px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.12); color: #ffd6e0; }
+    .hidden { display: none !important; }
+    .step-title { margin: 0 0 10px; color: white; font-size: 1.85rem; }
+    .step-sub { margin: 0 0 22px; color: #ffd6e0; font-size: .95rem; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+    .option-card { padding: 16px 12px; border: 2px solid rgba(255,255,255,.15); border-radius: 18px; background: rgba(255,255,255,.08); color: var(--cream); }
+    .option-card[aria-pressed="true"] { border-color: #ff4d6d; background: rgba(255,77,109,.28); box-shadow: 0 0 20px rgba(255,77,109,.25); }
+    .option-icon { display: block; margin-bottom: 6px; font-size: 2rem; }
+    .option-name { font-size: 1.05rem; }
+    .time-badge { margin-bottom: 24px; padding: 14px; border: 1px dashed rgba(243,210,193,.5); border-radius: 16px; background: rgba(243,210,193,.12); }
+    .time-badge span { display: block; margin-bottom: 4px; color: var(--gold); font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; }
+    .time-badge strong { color: white; font-size: 1.05rem; }
+    .action-btn { width: 100%; padding: 15px; font-size: 1rem; }
+    .copy-note, .status { margin: 12px 0 0; color: #ffb3c6; font-size: .82rem; line-height: 1.5; }
+    .status:empty { display: none; }
+    @media (max-width: 360px) { .container { padding: 24px 16px; } .options-grid { gap: 8px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section id="step1" aria-labelledby="main-question">
+      <div class="from-tag">From ilham 🐥</div>
+      <div class="sticker-box" role="img" aria-label="Laughing dog">😂🐶</div>
+      <div class="recipient">Hey my haroo 🎀</div>
+      <div class="love-note">
+        <p>I don't know what to do. I'm in another country; it's impossible to send a gift, and I can't travel to you now.</p>
+        <p>I don't celebrate Christmas, but I would like to be with you in your celebration.</p>
+      </div>
+      <h1 class="main-question" id="main-question">Will you be my Valentine?</h1>
+      <div class="couple-photo" role="img" aria-label="A little illustration of a tent date under the stars">
+        <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#27143d"/><stop offset="1" stop-color="#b45b70"/></linearGradient><linearGradient id="tent" x2="1" y2="1"><stop stop-color="#ffe0ac"/><stop offset="1" stop-color="#ec8d7f"/></linearGradient></defs>
+          <rect width="480" height="220" fill="url(#sky)"/><circle cx="390" cy="43" r="23" fill="#ffe7bc" opacity=".95"/><circle cx="399" cy="35" r="22" fill="#342044"/>
+          <g fill="#fff2d6"><circle cx="55" cy="40" r="2"/><circle cx="118" cy="77" r="1.7"/><circle cx="202" cy="35" r="1.5"/><circle cx="290" cy="60" r="2"/><circle cx="435" cy="95" r="1.5"/><path d="m155 48 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+          <path d="M0 164 Q100 143 185 164 T360 160 T480 158 V220 H0Z" fill="#44233e"/><path d="M0 190 Q110 170 210 191 T480 184 V220 H0Z" fill="#30172f"/>
+          <path d="m112 184 128-105 128 105z" fill="url(#tent)"/><path d="m240 79 4 105h124z" fill="#cc6d72"/><path d="M240 184v-65q-44 13-48 65z" fill="#331a35"/><path d="M240 184v-65q42 13 48 65z" fill="#542442"/><path d="M225 184q15-24 30 0" fill="none" stroke="#ffd5ae" stroke-width="3"/>
+          <path d="M120 189q120-20 240 0" fill="none" stroke="#f3bb9d" stroke-width="2" opacity=".8"/><text x="240" y="211" text-anchor="middle" fill="#ffe5ec" font-family="sans-serif" font-size="13">our little night under the stars ✨</text>
+        </svg>
+      </div>
+      <div class="buttons">
+        <button id="yesBtn" type="button" onclick="goToStep2()">Yes! 💖</button>
+        <button id="noBtn" type="button" onclick="handleNoClick()">No</button>
+      </div>
+    </section>
+
+    <section id="step2" class="hidden" aria-labelledby="step-title" aria-live="polite">
+      <div class="sticker-box" role="img" aria-label="Happy celebration">🥂🎀</div>
+      <h2 class="step-title" id="step-title">Yaaay! Best decision ever 🎀</h2>
+      <p class="step-sub">Where should we hang out, my haroo?</p>
+      <div class="options-grid" role="group" aria-label="Choose a place to hang out">
+        <button class="option-card" type="button" aria-pressed="true" onclick="selectApp('Instagram', this)"><span class="option-icon" aria-hidden="true">📸</span><span class="option-name">Instagram</span></button>
+        <button class="option-card" type="button" aria-pressed="false" onclick="selectApp('Discord', this)"><span class="option-icon" aria-hidden="true">🎧</span><span class="option-name">Discord</span></button>
+      </div>
+      <div class="time-badge"><span>Date &amp; Time</span><strong>📅 December 25th at 10:00 PM</strong></div>
+      <button class="action-btn" type="button" onclick="sendToInstagram()">Confirm &amp; Open ilham 🐥's Instagram</button>
+      <p class="copy-note">Your answer will be copied — just paste it in a DM ✨</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    const instagramUsername = "ilfk5";
+    const noPhrases = [
+      "Are you sure, my haroo? 🥺",
+      "Think again! 🐶",
+      "Really?! Look at the dog laughing 😂",
+      "Wrong button! Try the pink one 🎀",
+      "Ilham 🐥 will be sad...",
+      "Nice try, you can't say no! 💕",
+      "Okay last chance... click Yes! 💖"
+    ];
+    let noClickCount = 0;
+    let selectedPlatform = "Instagram";
+
+    function goToStep2() {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+      document.querySelector(".container").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function handleNoClick() {
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      noBtn.textContent = noPhrases[noClickCount % noPhrases.length];
+      noClickCount++;
+      const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = `${currentSize + 3}px`;
+    }
+
+    function selectApp(platform, selectedButton) {
+      selectedPlatform = platform;
+      document.querySelectorAll(".option-card").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button === selectedButton));
+      });
+      const label = platform === "Instagram" ? "Instagram" : "Discord";
+      document.querySelector(".action-btn").textContent = `Confirm & Open ilham 🐥's ${label}`;
+    }
+
+    async function sendToInstagram() {
+      const message = `Yes! I'll be your Valentine 💖 Let's hang out on ${selectedPlatform} on December 25th at 10:00 PM. Love, haroo 🎀`;
+      const status = document.getElementById("status");
+      const instagramUrl = `https://www.instagram.com/${encodeURIComponent(instagramUsername)}/`;
+      window.open(instagramUrl, "_blank", "noopener,noreferrer");
+      try {
+        await navigator.clipboard.writeText(message);
+        status.textContent = "Your answer is copied! Paste it into the DM 💌";
+      } catch (error) {
+        status.textContent = `Copy didn't work here. You can copy this message yourself: “${message}”`;
+      }
+    }
+  </script>
+</body>
+</html>
